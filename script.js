@@ -1,24 +1,24 @@
-const TELEGRAM_BOT_TOKEN = "PASTE_YOUR_BOT_TOKEN";
-const TELEGRAM_CHAT_ID = "PASTE_YOUR_CHAT_ID";
+const TELEGRAM_BOT_TOKEN = "8580918832:AAEaV0LzpEm0SIcOgfJ1YS94pZknJQNjCtg";
+const TELEGRAM_CHAT_ID = "279130354";
 
 const leadForm = document.getElementById("leadForm");
 const formNote = document.getElementById("formNote");
 
 function isTelegramConfigured() {
   return (
-    TELEGRAM_BOT_TOKEN !== "PASTE_YOUR_BOT_TOKEN" &&
-    TELEGRAM_CHAT_ID !== "PASTE_YOUR_CHAT_ID"
+    TELEGRAM_BOT_TOKEN !== "8580918832:AAEaV0LzpEm0SIcOgfJ1YS94pZknJQNjCtg" &&
+    TELEGRAM_CHAT_ID !== "279130354"
   );
 }
 
 async function sendToTelegram(text) {
-  const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  const response = await fetch(`https://api.telegram.org/bot${8580918832:AAEaV0LzpEm0SIcOgfJ1YS94pZknJQNjCtg}/sendMessage`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      chat_id: TELEGRAM_CHAT_ID,
+      chat_id: 279130354,
       text,
     }),
   });
