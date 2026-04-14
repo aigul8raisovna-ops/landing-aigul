@@ -1,8 +1,35 @@
+const TELEGRAM_BOT_TOKEN = "PASTE_YOUR_BOT_TOKEN";
+const TELEGRAM_CHAT_ID = "PASTE_YOUR_CHAT_ID";
+
 const leadForm = document.getElementById("leadForm");
 const formNote = document.getElementById("formNote");
 
+function isTelegramConfigured() {
+  return (
+    TELEGRAM_BOT_TOKEN !== "PASTE_YOUR_BOT_TOKEN" &&
+    TELEGRAM_CHAT_ID !== "PASTE_YOUR_CHAT_ID"
+  );
+}
+
+async function sendToTelegram(text) {
+  const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      chat_id: TELEGRAM_CHAT_ID,
+      text,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Telegram API error");
+  }
+}
+
 if (leadForm && formNote) {
-  leadForm.addEventListener("submit", (event) => {
+  leadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = new FormData(leadForm);
@@ -14,7 +41,28 @@ if (leadForm && formNote) {
       return;
     }
 
-    formNote.textContent = "Спасибо! Заявка отправлена. Мы скоро свяжемся с вами.";
-    leadForm.reset();
+    if (!isTelegramConfigured()) {
+      formNote.textContent =
+        "Нужно настроить Telegram в script.js: укажите BOT_TOKEN и CHAT_ID.";
+      return;
+    }
+
+    formNote.textContent = "Отправляем заявку...";
+
+    const message = [
+      "Новая заявка с лендинга",
+      `Имя: ${name}`,
+      `Контакт: ${contact}`,
+      `Дата: ${new Date().toLocaleString("ru-RU")}`,
+    ].join("\n");
+
+    try {
+      await sendToTelegram(message);
+      formNote.textContent = "Спасибо! Заявка отправлена. Я скоро свяжусь с вами.";
+      leadForm.reset();
+    } catch (error) {
+      formNote.textContent =
+        "Не удалось отправить заявку. Попробуйте позже или напишите напрямую в Telegram.";
+    }
   });
 }
